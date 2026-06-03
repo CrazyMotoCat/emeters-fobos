@@ -1,0 +1,34 @@
+mqtt:
+  host: "localhost"
+  port: 1883
+  user: ""
+  password: ""
+
+system:
+  controller_index: WB7-CHANGE-ME
+
+networks:
+  - port: /dev/ttyRS485-2
+    type: emeters_serial
+    baudrate: 9600
+    bytesize: 8
+    parity: none
+    stopbits: 1
+    root_topic: ""
+    command_topic: "on"
+
+    devices:
+      - device_name: devices/fobos_3t_iqorlm_a_1/controls
+        device_type: fobos_spodes
+        msg_type: simple
+        topics_remap: "map_fobos"
+        scale_mode: "andromeda"
+        refresh_time: 20
+        read_timeout_ms: 1000
+        address: 1 #сподэс адрес
+
+      - device_name: acas/fobos_3t_iqorlm_a_1
+        device_type: fobos_spodes
+        msg_type: json
+        read_timeout_ms: 1000
+        address: 1 #сподэс адрес
